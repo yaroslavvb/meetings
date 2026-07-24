@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Meeting Brief — Srini Arunajatesan (Vinci), Jul 24 2026</title>
+<style>
+  :root {
+    --bg: #fdfcf9; --fg: #1e222a; --muted: #5c6470; --accent: #0b63c5;
+    --card: #ffffff; --border: #e3e0d8; --chip: #eef3fa; --chip-fg: #0b63c5;
+    --ok: #1a7f4b; --maybe: #b07a10; --unk: #a03d3d; --code-bg: #f2f0ea;
+    --quote: #6b5d3f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14161b; --fg: #e6e4de; --muted: #9aa1ad; --accent: #6db1f7;
+      --card: #1c1f26; --border: #2e323c; --chip: #1e2c40; --chip-fg: #8fc1f9;
+      --ok: #5bc98c; --maybe: #e0b35a; --unk: #e08080; --code-bg: #232730;
+      --quote: #cbb47e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 .4rem; }
+  h2 { font-size: 1.25rem; margin: 2.8rem 0 .8rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+  h3 { font-size: 1.02rem; margin: 1.5rem 0 .4rem; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  p { margin: .7rem 0; }
+  .sub { color: var(--muted); font-size: .95rem; margin-bottom: 1.4rem; }
+  .toc { font-size: .92rem; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: .9rem 1.2rem; }
+  .toc a { margin-right: 1rem; white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.2rem; margin: 1rem 0; }
+  .card h3 { margin-top: .1rem; }
+  .badge { display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .02em; padding: .1rem .5rem; border-radius: 999px; background: var(--chip); color: var(--chip-fg); vertical-align: 2px; margin-left: .4rem; }
+  .b-ok { color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, transparent); }
+  .b-maybe { color: var(--maybe); background: color-mix(in srgb, var(--maybe) 14%, transparent); }
+  .b-unk { color: var(--unk); background: color-mix(in srgb, var(--unk) 12%, transparent); }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; margin: .8rem 0; }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: .85rem; }
+  .tablewrap { overflow-x: auto; }
+  code { background: var(--code-bg); border-radius: 4px; padding: .08rem .35rem; font-size: .88em; }
+  blockquote { margin: .8rem 0; padding: .2rem 1rem; border-left: 3px solid var(--border); color: var(--quote); font-style: italic; }
+  ul { padding-left: 1.3rem; } li { margin: .3rem 0; }
+  .q { font-weight: 600; margin-top: 1.3rem; }
+  .linklist li { margin: .45rem 0; }
+  .note { font-size: .85rem; color: var(--muted); }
+  .mail { background: var(--code-bg); border-radius: 8px; padding: 1rem 1.2rem; font-size: .92rem; white-space: pre-wrap; }
+  footer { margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: .85rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Srini Arunajatesan — Vinci</h1>
+<p class="sub">Zoom chat · Friday, July 24, 2026 · intro conversation about Vinci's physics team and possible collaboration.<br>
+Confidence tags on name resolutions: <span class="badge b-ok">verified</span> <span class="badge b-maybe">probable</span> <span class="badge b-unk">unresolved</span></p>
+
+<nav class="toc">
+  <a href="#tldr">TL;DR</a>
+  <a href="#company">Vinci</a>
+  <a href="#people">Who's who</a>
+  <a href="#discussion">Discussion</a>
+  <a href="#questions">Q&amp;A</a>
+  <a href="#areas">Where to plug in</a>
+  <a href="#links">Link library</a>
+  <a href="#decoder">Transcript decoder</a>
+  <a href="#followups">Follow-ups</a>
+</nav>
+
+<h2 id="tldr">TL;DR</h2>
+<p>Srini runs the physics team at <a href="https://www.getvinci.ai/">Vinci</a> (Palo Alto, out of stealth Dec 2025 with $46M), which pairs GPU-native field solvers with ML models for semiconductor thermal/mechanical simulation — publicly claiming up to 1000× over incumbent FEA and billions of degrees of freedom. He's a 30-year CFD veteran (CRAFT Tech SBIRs → Sandia weapons certification &amp; ASC strategy → Luminary Cloud physics lead), recruited by CEO Hardik Kabaria. The call was warm and technically dense: he named the exact problems keeping his team busy — multigrid coarse-level efficiency on GPUs, "learn-as-you-go" preconditioners, nonlinear solver acceleration, and scaling past 10B unknowns — and explicitly said having someone like you around to push these would be valuable. He handed you a concrete on-ramp: <strong>natural convection at high Rayleigh number</strong>, benchmarked against the ERCOFTAC and NASA validation databases, and said parallelizing a 100B-DOF solve over cheap A100s would "always" be useful. Best move: build a small, fast, honest demo in one of those lanes (candidates ranked <a href="#areas">below</a>) and bring it back to him.</p>
+
+<h2 id="company">The company: Vinci</h2>
+<p><a href="https://www.getvinci.ai/">Vinci</a> (a.k.a. Vinci4D) — the name is real, not a transcription artifact. Founded 2023; emerged from stealth <a href="https://www.getvinci.ai/news/vinci-emerges-from-stealth-to-transform-semiconductor-design-and-simulation/">Dec 2, 2025 with $46M</a> (Series A led by Xora Innovation — Temasek's deep-tech arm; seed led by Eclipse; Khosla Ventures participating). Sells physics-AI simulation for semiconductor design, especially advanced packaging / 2.5D-3D IC: mesh-free, GPU-native solvers plus foundation-model surrogates, publicly claiming "full-fidelity simulation up to 1000× faster" and 1.2B+ degrees of freedom, validated with a large share of the top-20 semiconductor companies. In the call Srini described routine runs at <em>tens</em> of billions of DOF on just two GPU nodes, limited mainly by hardware availability.</p>
+<p>How the two teams fit (his framing): physics problems are trajectory problems — an initial state marching toward a converged solution — and ML models are used strategically to jump farther down that trajectory, so the ML has to live inside the solvers, and the physics and ML teams ship joint solutions. He sees the remaining company risk as execution — and worries execution pressure could crowd out the innovation pipeline, which is exactly why he wants people who can keep pushing solver research while product ships.</p>
+<p>Competitive landscape (his words: "unbelievably crowded — I can name 10 companies doing physics AI"): the Formula One-focused player is most likely <a href="https://www.neuralconcept.com/post/visa-cash-app-racing-bulls-vcarb-formula-one-tm-team-accelerates-racing-car-design-with-neural-concepts-engineering-ai">Neural Concept</a> (with <a href="https://thenextweb.com/news/physicsx-temasek-300m-series-c-ai-simulation">PhysicsX</a> the other F1-heritage firm, now at a $2.4B valuation); the European chemical-process one is plausibly <a href="https://www.emmi.ai/">Emmi AI</a> (Linz; being acquired by Mistral) though that ID is low-confidence; the defense-focused one is his old shop <a href="https://aerospaceamerica.aiaa.org/institute/advancing-the-field-luminary-cloud-announces-new-physics-ai-models-at-aiaa-scitech-forum/">Luminary Cloud</a>. Also in the field: <a href="https://www.flexcompute.com/flow360/">Flexcompute</a>, <a href="https://www.morningstar.com/news/business-wire/20251215832267/navier-raises-56m-to-deploy-agent-driven-engineering-the-next-engineering-unlock-after-cad-and-simulation">Navier AI</a>, <a href="https://rescale.com/news/rescale-secures-115-million-to-accelerate-innovation-with-ai-driven-digital-engineering/">Rescale</a>, incumbents (Ansys/Synopsys, Cadence, Siemens), and <a href="https://developer.nvidia.com/blog/ai-powered-simulation-tools-for-surrogate-modeling-engineering-workflows-with-siml-ai-and-nvidia-physicsnemo/">NVIDIA PhysicsNeMo</a> as the platform layer under many of them.</p>
+
+<h2 id="people">Who's who</h2>
+<div class="tablewrap"><table>
+<tr><th>Name in call</th><th>Resolved</th></tr>
+<tr><td>Srini <span class="badge b-ok">verified</span></td><td><strong>Srinivasan Arunajatesan</strong> — physics team lead, Vinci. IIT Madras B.Tech; LES of reacting flows at Georgia Tech (Suresh Menon's Computational Combustion Lab); ~15 yrs at <strong>CRAFT Tech</strong> (Combustion Research and Flow Technology, PA — the "SBIR company in Pennsylvania"): cavity aeroacoustics, cavitation, hypersonics for NASA/DoD; ~12 yrs at <strong>Sandia</strong> Aerosciences (hybrid RANS-LES, weapons-bay fluid-structure interaction, weapons certification, NNSA <a href="https://www.sandia.gov/asc/">ASC</a> strategy at HQ, neutron-generator component programs; <a href="https://newsreleases.sandia.gov/aiaa_sandia/">AIAA Associate Fellow 2018</a>); then Director of Engineering at Luminary Cloud running the physics/core-solvers team; briefly retired; recruited to Vinci by Hardik. <a href="https://www.linkedin.com/in/srinivasan-arunajatesan-587694/">LinkedIn</a> · <a href="https://scholar.google.com/citations?user=09JF1IsAAAAJ&amp;hl=en">Scholar</a> · <a href="https://arc.aiaa.org/doi/10.2514/6.2002-1130">CRAFT-era paper</a> · <a href="https://doi.org/10.2514/6.2013-665">Sandia-era FSI paper</a></td></tr>
+<tr><td>Hardik <span class="badge b-ok">verified</span></td><td><strong>Hardik Kabaria</strong> — Vinci co-founder &amp; CEO. Stanford PhD in Mechanics &amp; Computation (automated meshing of complex 3D geometries), then 2015–2023 at Carbon (3D printing), rising to VP of Software. <a href="https://www.linkedin.com/in/hardikkabaria/">LinkedIn</a></td></tr>
+<tr><td>Sarah <span class="badge b-ok">verified</span></td><td><strong>Sarah Osentoski</strong> — Vinci co-founder &amp; CTO (your informal-lunch companion — venue transcribed as "New Rips", unresolved). ML/robotics veteran: Iron Ox, Mayfield Robotics, Bosch research robotics. <a href="https://www.getvinci.ai/team/">Team page</a></td></tr>
+<tr><td>Eric <span class="badge b-unk">unresolved</span></td><td>Vinci engineer who attends your Energy Efficient Learning group and sent you the neural-preconditioner results. Not on Vinci's public team page (it lists only the four execs); a LinkedIn people-search on Vinci4D should pin him down.</td></tr>
+<tr><td>Adam <span class="badge b-unk">unresolved</span></td><td>Vinci colleague exploring <em>elastodynamics for robotics</em> — evidence they intend to expand beyond semiconductors. Not publicly identifiable.</td></tr>
+<tr><td>"Maziar … at Riverdale" <span class="badge b-ok">verified</span></td><td><strong>Maziar Raissi</strong>, co-inventor of physics-informed neural networks (PINNs), applied-math faculty at <strong>UC Riverside</strong> ("Riverdale" is a mis-transcription; "University of San Francisco" in the same breath is likely part of the same garble). A Vinci university collaborator, per Srini. <a href="https://icqmb.ucr.edu/maziar-raissi">UCR profile</a> · <a href="https://maziarraissi.github.io/PINNs/">PINNs</a></td></tr>
+<tr><td>Thomas Dietrich <span class="badge b-ok">verified</span></td><td><strong>Thomas G. Dietterich</strong> — your PhD advisor; Distinguished Professor Emeritus at Oregon State, one of the founders of the ML field. <a href="https://web.engr.oregonstate.edu/~tgd/">Homepage</a></td></tr>
+<tr><td>Periodic Labs <span class="badge b-ok">verified</span></td><td>AI-for-science startup (Liam Fedus ex-OpenAI + Ekin Doğuş Çubuk ex-DeepMind), <a href="https://techcrunch.com/2025/09/30/former-openai-and-deepmind-researchers-raise-whopping-300m-seed-to-automate-science">$300M seed</a>, reportedly <a href="https://www.forbes.com/sites/iainmartin/2026/05/07/former-openai-researcher-to-raise-500-million-for-ai-science-startup/">raising $500M at $7.5B</a>; autonomous labs for materials discovery, explicitly including higher-temperature superconductors — your example checks out.</td></tr>
+</table></div>
+
+<h2 id="discussion">What was actually discussed</h2>
+<ul>
+  <li><strong>His arc:</strong> high-fidelity DNS/LES → applied SBIR work → Sandia weapons certification and national ASC strategy → GPU-native solvers at Luminary ("some of the fastest field solvers we've ever seen") → retired, got bored within a year, joined Vinci to build a convection (CFD) solver for semiconductors.</li>
+  <li><strong>Algorithms beat hardware:</strong> his core belief — algorithmic jumps (e.g., iterative → multigrid-preconditioned solvers, iteration counts independent of problem size) repeatedly reshape what the problem <em>is</em>, while hardware-first eras (the DOE labs' default) stall algorithm research. You matched this with your DAWNBench story ($2,000 → $40 ImageNet training through pure algorithmic iteration) and your memory-wall thesis: learning algorithms are still designed for 1980s cost models even though memory access now dominates.</li>
+  <li><strong>Why semiconductor problems are hard:</strong> six orders of magnitude in scale (nm circuits on a 300mm wafer), stacked micron-thick layers with big material-property jumps, extreme cell aspect ratios, temperature-dependent (nonlinear) conductivity, and manufacturing-induced pre-stress that shifts deformation away from theoretical prediction. Plain CG dies here; multi-level solvers are mandatory.</li>
+  <li><strong>Megakernels:</strong> you brought up the South Park Commons single-kernel advection demo; he responded "this is the kind of thing that we are doing" — whole-loop-in-one-launch plus adaptive meshing is on their roadmap already.</li>
+  <li><strong>Feedback philosophy:</strong> he insists real feedback only comes from users outside the company — matching your "speed of progress = speed of iteration" and sub-optimization points. This is a genuine values match worth building on (he suggested continuing it over a beer).</li>
+  <li><strong>Openness:</strong> would Vinci publish solver advances? "How long did it take PageRank to come out?" — i.e., competitive advantages stay private while they matter (see <a href="#questions">Q&amp;A</a> — PageRank is actually a counterexample). He also noted the US labs' code-secrecy backfired by forcing China to build its own, now sometimes better, stacks.</li>
+</ul>
+
+<h2 id="questions">Questions that came up — answered</h2>
+
+<p class="q">Q: Where are neural/learned preconditioners actually useful, given how much structure you already know? (your question)</p>
+<p>His answer: (1) when users zoom into a region of a large simulated world, resolution-induced physics and geometry stiffness appear <em>where you didn't know you'd need strategies</em> — adaptive, structure-discovering methods win there; (2) reframing Krylov iteration as weight-fitting against a residual across the wavenumber spectrum opens ML-style acceleration ideas; (3) "learn-as-you-go" preconditioners that estimate eigenstructure per level are attractive because they're plug-and-play where classical multigrid needs hand-tuned mechanics per physics/solver/constraint. The literature backs this up — the closest published match to what he described is <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/e88870ec82f2469b0ddf32c817920c68-Abstract-Conference.html">NeurKItt</a> (neural operator predicts the invariant subspace to guide Krylov iteration), plus <a href="https://arxiv.org/abs/2405.15557">GNN-designed CG preconditioners</a>, <a href="https://arxiv.org/abs/2305.16368">learned CG preconditioners (ICML'23)</a>, <a href="https://arxiv.org/abs/2408.04846">UGrid neural multigrid</a>, and <a href="https://arxiv.org/abs/2511.02481">neural-operator warm starts</a>. Your observation stands too: on benign square-grid Laplace, CG/multigrid converges in ~20 iterations and a network has nothing to add — the payoff regime is nonlinearity + material jumps + aspect ratio.</p>
+
+<p class="q">Q: Are there public benchmarks I can hill-climb on? (your question)</p>
+<p>Yes — he named natural convection, ERCOFTAC, and NASA's validation databases, and offered to send links. The full verified set is in the <a href="#links">link library</a>; headline items: the de Vahl Davis differentially-heated cavity, the Christon–Gresho–Sutton 8:1 tall-cavity benchmark, The Well's Rayleigh–Bénard dataset (Ra 10⁶–10¹⁰), ERCOFTAC's Classic Collection, and the NASA Turbulence Modeling Resource (which quietly moved to GitHub Pages in Feb 2026 — knowing the new URL is a nice touch when you email him).</p>
+
+<p class="q">Q: Is 100B DOF over many A100s feasible, and would it be useful? (your question)</p>
+<p>His answer: "Always." Feasible — near-linear scaling expected on an RDMA-class fabric (InfiniBand/RoCE) with matrix-free geometric multigrid. The genuine bottlenecks he named: (1) cross-box network bandwidth on weak fabrics, (2) coarse multigrid levels, where work per level collapses and efficiency dies, and (3) the coarsest-level direct solve, which currently requires gathering to one device — "doing that efficiently would be really sweet." Your A100-spot-market instinct matches his practice: Vinci also does in-house dev on cheap idle Amperes (A100 ≈ <a href="https://www.thundercompute.com/blog/nvidia-a100-pricing">$1/hr on-demand as of July 2026</a>).</p>
+
+<p class="q">Q: "How long did it take for PageRank to come out?" (his rhetorical question)</p>
+<p>Less time than he implied: PageRank was published <em>before Google existed</em> — Stanford tech report Jan 1998, the Brin–Page WWW7 paper April 1998, Google incorporated Sept 1998. The <a href="https://patents.google.com/patent/US6285999B1/en">patent</a> (owned by Stanford, exclusively licensed to Google) granted Sept 2001. What stayed secret was everything Google layered on top afterwards — which is probably the fair version of his point.</p>
+
+<p class="q">Q: Is there an anti-Vinci? (your question)</p>
+<p>No single arch-rival; the space is crowded (see <a href="#company">landscape</a>). Everybody wants semiconductors because that's where the money is; differentiation, as you noted from RAG-land, will come down to execution and customer integration as much as raw tech. Srini's own framing: market risk and product risk are retired; execution risk remains — and his fear is execution swallowing innovation.</p>
+
+<p class="q">Bonus fact discovered in research — worth raising with him:</p>
+<p>The DOE <strong>Genesis Mission</strong> announced its first 278 awards on <a href="https://www.energy.gov/articles/secretary-energy-chris-wright-announces-first-genesis-mission-projects-selected-accelerate">July 22, 2026 — two days before this call</a> (from ~5,000 applications; only 19 company-led). The transcript is garbled on whether Vinci submitted ("we did put in a— we didn't put in a proposal…"), so ask. A $10M Genesis <strong>SBIR/STTR</strong> opportunity opened the same day — squarely in Srini's wheelhouse given his CRAFT Tech SBIR history — and DOE compute access for industry also runs through <a href="https://www.alcf.anl.gov/science/incite-allocation-program">INCITE</a> and <a href="https://science.osti.gov/ascr/Facilities/Accessing-ASCR-Facilities/ALCC">ALCC</a> (both open to companies, no DOE funding required; ALCF Director's Discretionary is the fast lane). That's his stated wish — "Argonne's or Livermore's computers as testbeds" — with a concrete path: Argonne's Aurora is reachable; LLNL's El Capitan is an NNSA stockpile machine and effectively isn't.</p>
+
+<h2 id="areas">Where you could plug in — ranked</h2>
+<p class="note">Ranked by (his stated pain) × (your edge) × (demonstrable in weeks). Each has a "first move" sized as a demo, not a commitment.</p>
+
+<div class="card">
+<h3>1. Multigrid coarse-level efficiency on GPUs — his named "really worth solving" problem</h3>
+<p>As GMG coarsens, work per level collapses, GPU efficiency dies, and the coarsest level forces an awkward gather-to-one-device direct solve. He called optimizing this "really, really, really worth solving" and "really sweet." This is pure memory-hierarchy and kernel-boundary engineering — your home turf (gradient checkpointing is exactly this genre: restructure computation around memory cost).
+<br><strong>First move:</strong> take <a href="https://github.com/hpgmg/hpgmg">HPGMG</a> or a small matrix-free GMG on a variable-coefficient Poisson problem with high-aspect-ratio cells; fuse the coarse levels into one persistent kernel (coarse grids fit in L2/SMEM — the multigrid hierarchy maps naturally onto the register/L1/L2/HBM/NVLink hierarchy you described to him); benchmark against <a href="https://github.com/NVIDIA/AMGX">AmgX</a> and <a href="https://github.com/hypre-space/hypre">hypre</a> on an A100.</p>
+</div>
+
+<div class="card">
+<h3>2. Megakernel solver — whole solve in one launch</h3>
+<p>You raised it; he said "this is the kind of thing that we are doing." The Hazy Research / Mirage line proves the technique for LLMs; nobody has published a canonical <em>physics-solver</em> megakernel (closest: <a href="https://arxiv.org/abs/2509.04277">persistent-kernel elastic rods</a>). A single-launch stiff-Poisson or convection step with in-kernel level cycling would be a genuinely novel artifact and a perfect conversation piece with both Srini and the SPC megakernel person.
+<br><strong>First move:</strong> reproduce the advection-in-one-kernel trick, then extend to a fused V-cycle; write it in CUDA or <a href="https://github.com/tile-ai/tilelang">TileLang</a>.</p>
+</div>
+
+<div class="card">
+<h3>3. Natural convection at high Rayleigh number — the on-ramp he explicitly handed you</h3>
+<p>His recommended playground: gravity-driven convection, where cranking the Rayleigh number makes the problem stiff and gradient resolution (or adaptivity) decisive; square grid vs. not doesn't matter. Well-posed, public, feedback-rich — exactly the "hill-climbable with real feedback" criterion you told him you're optimizing for.
+<br><strong>First move:</strong> validate on <a href="https://doi.org/10.1002/fld.1650030305">de Vahl Davis</a> (Ra 10³–10⁶), then the <a href="https://doi.org/10.1002/fld.395">8:1 tall cavity</a> benchmark, then race <a href="https://github.com/PhysicsofFluids/AFiD_GPU_opensource">AFiD-GPU</a> at high Ra with <a href="https://huggingface.co/datasets/polymathic-ai/rayleigh_benard">The Well's dataset</a> as reference data.</p>
+</div>
+
+<div class="card">
+<h3>4. 100B DOF across cheap Ampere fleets — asynchronous, bandwidth-tolerant solvers</h3>
+<p>"Always" useful, per Srini. Their ceiling today is hardware access (10B DOF on two GCP nodes); meanwhile idle A100s are abundant and cheap. Your asynchronous-computation interest ("figuring out how to work with the poor network is important" — he agreed: customers' hardware is unknowable) plus your PyTorch-distributed background make this the differentiated lane: communication-hiding smoothers, async coarse-level handling, graceful degradation on weak fabrics.
+<br><strong>First move:</strong> weak-scaling study of a matrix-free GMG Laplace solve across 8–32 spot A100s (deliberately <em>without</em> InfiniBand), measuring where classical vs. communication-avoiding variants break.</p>
+</div>
+
+<div class="card">
+<h3>5. Learn-as-you-go preconditioners — the ML↔physics bridge role</h3>
+<p>Eric nerd-sniped you with this; Srini wants preconditioners that discover eigenstructure per level because they're plug-and-play. You're unusually placed to referee where they beat classical multigrid (your honest finding so far: not on easy Laplace) and where they don't — the payoff regime is nonlinear, re-zoomed, material-jump problems. This is also the "bridge the physics and ML teams" role Eric hinted at.
+<br><strong>First move:</strong> reproduce <a href="https://github.com/smart-JLuo/NeurKItt">NeurKItt</a> on a stiff anisotropic Poisson family; report honestly where it wins/loses vs. multigrid-preconditioned CG. The <a href="https://arxiv.org/abs/2310.06630">field survey</a> gives the map.</p>
+</div>
+
+<div class="card">
+<h3>6. Nonlinear solver acceleration — his unfinished Sandia idea, a ready-made collaboration seed</h3>
+<p>Get to Newton's quadratic basin faster (quadratic <em>convergence</em> pays off mainly on coarser levels); and his abandoned Sandia idea of flipping the nonlinear/linear solve ordering to exploit the richer structure of the nonlinear problem. He explicitly framed these as "aspirational ideas I want to bring to Vinci" and said people like you would be who he hashes them out with. Longer-horizon than 1–4, but co-owning his pet idea is the strongest relationship play.
+<br><strong>First move:</strong> a literature pass + toy experiment on nonlinear-first orderings (FAS multigrid, nonlinear preconditioning à la ASPIN) for temperature-dependent conductivity — then a working session with him.</p>
+</div>
+
+<h3>Why this maps to your goals</h3>
+<ul>
+<li><strong>Escape the black-box-optimizer local minimum:</strong> Vinci's solver zoo (Krylov, multigrid, Newton variants, learned preconditioners) is precisely the "greater diversity of solvers" you went looking for in scientific computing — expertise you can later re-import into fitting networks to data.</li>
+<li><strong>Hardware-specific solver design:</strong> your thesis (post-Dennard, memory-wall-first, design the method for the machine) is their daily reality: he independently ranted about "converges in half the iterations, each iteration five times as long."</li>
+<li><strong>Feedback-rich hill-climbing:</strong> real customers, surrogate problems, pilots, benchmarks — the fast-iteration loop you named as your main criterion.</li>
+<li><strong>Your 5-year plan:</strong> solving "nonlinear problems on specific hardware" here is a rehearsal for redesigning deep-learning training itself — with the ImageNet-in-18-minutes playbook ($2,000→$40 by algorithmic iteration) as proof you've done this loop before.</li>
+</ul>
+
+<h2 id="links">Link library</h2>
+<p class="note">All links machine-verified live on 2026-07-24 (a few big-publisher pages block bots but resolve in a browser).</p>
+
+<h3>Benchmarks he recommended (start here)</h3>
+<ul class="linklist">
+<li><a href="https://www.ercoftac.org/products_and_services/classic_collection_database/">ERCOFTAC Classic Collection</a> — the flow-validation database ("EcoVTAC" in the transcript); hosted at <a href="http://cfd.mace.manchester.ac.uk/ercoftac/doku.php?id=start">Manchester</a> (HTTP-only), with the actively maintained <a href="https://kbwiki.ercoftac.org/w/index.php/Main_Page">Knowledge Base wiki</a>.</li>
+<li><a href="https://tmbwg.github.io/turbmodels/">NASA Turbulence Modeling Resource</a> — V&amp;V cases + grids + reference solutions; relocated from <code>turbmodels.larc.nasa.gov</code> to GitHub Pages on 2026-02-24.</li>
+<li><a href="https://www.grc.nasa.gov/www/wind/valid/archive.html">NASA NPARC V&amp;V archive</a> — 30+ classic cases, driven cavity through hypersonics (frozen since 2021 but intact).</li>
+<li><a href="https://doi.org/10.1002/fld.1650030305">de Vahl Davis (1983) square-cavity natural convection</a> — THE canonical steady benchmark, Ra 10³–10⁶.</li>
+<li><a href="https://doi.org/10.1002/fld.395">Christon–Gresho–Sutton (2002) 8:1 tall cavity</a> — the harder time-dependent, near-critical-Ra benchmark.</li>
+<li><a href="https://huggingface.co/datasets/polymathic-ai/rayleigh_benard">The Well: Rayleigh–Bénard dataset</a> — 1,750 sims, Ra 10⁶–10¹⁰, ~370GB, ready-made for solver or surrogate work.</li>
+<li><a href="https://arxiv.org/abs/1509.03630">Lecoanet et al. Kelvin–Helmholtz benchmark</a> + <a href="https://zenodo.org/record/5803759">24GB reference data on Zenodo</a>.</li>
+</ul>
+
+<h3>GPU solver baselines to race</h3>
+<ul class="linklist">
+<li><a href="https://github.com/NVIDIA/AMGX">NVIDIA AmgX</a> — the industrial GPU AMG baseline for exactly the Laplace/conduction solves Vinci claims 1000× on.</li>
+<li><a href="https://github.com/hypre-space/hypre">hypre / BoomerAMG</a> (LLNL) — DOE-standard scalable multigrid, CUDA/HIP/SYCL.</li>
+<li><a href="https://github.com/hpgmg/hpgmg">HPGMG</a> — canonical geometric-multigrid mini-app (the coarse-level-efficiency testbed); <a href="https://hpcg-benchmark.org/">HPCG</a> for the CG+MG system yardstick.</li>
+<li><a href="https://petsc.org/release/overview/gpu_roadmap/">PETSc GPU roadmap</a>; <a href="https://github.com/PhysicsofFluids/AFiD_GPU_opensource">AFiD-GPU</a> for natural convection DNS.</li>
+</ul>
+
+<h3>ML × solvers reading</h3>
+<ul class="linklist">
+<li><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/e88870ec82f2469b0ddf32c817920c68-Abstract-Conference.html">NeurKItt (NeurIPS 2024)</a> + <a href="https://github.com/smart-JLuo/NeurKItt">code</a> — neural subspace prediction for Krylov; the closest thing to Srini's "learn-as-you-go" description.</li>
+<li><a href="https://arxiv.org/abs/2405.15557">GNN preconditioner design for CG</a> · <a href="https://arxiv.org/abs/2305.16368">Learned CG preconditioners (ICML'23)</a> · <a href="https://arxiv.org/abs/2408.04846">UGrid neural multigrid</a> · <a href="https://arxiv.org/abs/2511.02481">Neural-operator warm starts</a></li>
+<li><a href="https://arxiv.org/abs/2310.06630">Survey: intelligent iterative methods for sparse linear systems</a> — the field map.</li>
+</ul>
+
+<h3>Megakernels &amp; GPU DSLs</h3>
+<ul class="linklist">
+<li><a href="https://hazyresearch.stanford.edu/blog/2025-05-27-no-bubbles">Hazy Research: "Look Ma, No Bubbles"</a> and <a href="https://hazyresearch.stanford.edu/blog/2025-09-28-tp-llama-main">the 70B follow-up</a> + <a href="https://github.com/HazyResearch/Megakernels">code</a>.</li>
+<li><a href="https://zhihaojia.medium.com/compiling-llms-into-a-megakernel-a-path-to-low-latency-inference-cf7840913c17">Mirage Persistent Kernel</a> + <a href="https://github.com/mirage-project/mirage">repo</a> — compiling whole programs into one kernel.</li>
+<li><a href="https://arxiv.org/abs/2509.04277">Whole elastic-rod simulations inside persistent kernels</a> — nearest public analog to the SPC advection demo.</li>
+<li><a href="https://github.com/tile-ai/tilelang">TileLang</a> (+<a href="https://arxiv.org/abs/2504.17577">paper</a>) — almost certainly the "Stylang" from the call; landscape overviews: <a href="https://ianbarber.blog/2025/10/22/helion-and-the-evolving-gpu-programming-model/">Ian Barber on Helion &amp; friends</a>, <a href="https://www.modular.com/blog/democratizing-ai-compute-part-7-what-about-triton-and-python-edsls">Modular on Python eDSLs</a>.</li>
+</ul>
+
+<h3>Institutions &amp; compute access</h3>
+<ul class="linklist">
+<li><a href="https://www.energy.gov/genesis-mission">DOE Genesis Mission</a> · <a href="https://www.energy.gov/articles/secretary-energy-chris-wright-announces-first-genesis-mission-projects-selected-accelerate">first 278 awards (Jul 22, 2026)</a> · <a href="https://science.osti.gov/grants/FOAs/FOAs/2026/DE-FOA-0003612">the FOA</a></li>
+<li>ASU Tempe semiconductor ecosystem: <a href="https://engineering.asu.edu/research-centers/dod-mc/swap/">SWAP Hub</a> (DoD Microelectronics Commons; Sandia is a lead partner — hence his ex-colleague advisors) · <a href="https://microelectronics.asu.edu/asu-infrastructure/">MacroTechnology Works fabs</a> · <a href="https://news.asu.edu/20251009-science-and-technology-applied-materials-asu-celebrate-opening-materialstofab-center-fuel">$270M Applied Materials Materials-to-Fab Center</a></li>
+<li>Startup-accessible DOE compute: <a href="https://www.alcf.anl.gov/science/incite-allocation-program">INCITE</a> · <a href="https://science.osti.gov/ascr/Facilities/Accessing-ASCR-Facilities/ALCC">ALCC</a> · <a href="https://www.alcf.anl.gov/get-started/allocation-awards">ALCF Director's Discretionary</a> · <a href="https://nairrpilot.org/opportunities/allocations">NAIRR pilot</a> (needs an existing federal grant) · <a href="https://www.alcf.anl.gov/aurora">Aurora</a> · <a href="https://www.llnl.gov/article/53596/el-capitan-retains-title-worlds-fastest-supercomputer-latest-top500-list">El Capitan</a> (NNSA — effectively closed)</li>
+</ul>
+
+<h3>Your receipts (handy to send him)</h3>
+<ul class="linklist">
+<li><a href="https://github.com/cybertronai/gradient-checkpointing">gradient-checkpointing</a> (formerly openai/) + <a href="https://medium.com/tensorflow/fitting-larger-networks-into-memory-583e3c758ff9">your writeup</a></li>
+<li><a href="https://www.fast.ai/posts/2018-08-10-fastai-diu-imagenet.html">ImageNet in 18 minutes (~$40)</a> + <a href="https://github.com/cybertronai/imagenet18">code</a>; the earlier <a href="https://www.fast.ai/posts/2018-04-30-dawnbench-fastai.html">$25 DAWNBench entry</a></li>
+<li><a href="https://arxiv.org/abs/1312.6082">Street View multi-digit CNN (2013)</a> + <a href="https://www.youtube.com/watch?v=iK3HIIsZGJY">your talk</a> — the early-Google-deep-learning claim</li>
+<li>Context for the anecdotes: <a href="https://github.com/sgl-project/sglang">SGLang</a> · <a href="https://www.together.ai/blog/inside-the-together-ai-kernels-team">Together AI kernels team</a> · <a href="https://newsletter.semianalysis.com/p/ai-neocloud-playbook-and-anatomy">SemiAnalysis neocloud playbook</a> ("60 neolabs")</li>
+</ul>
+
+<h2 id="decoder">Transcript decoder</h2>
+<div class="tablewrap"><table>
+<tr><th>Transcribed as</th><th>Actually</th></tr>
+<tr><td>"EcoVTAC" / "ERCOTAC"</td><td>ERCOFTAC (flow validation database)</td></tr>
+<tr><td>"ESME has a validation database"</td><td>ASME (V&amp;V 20 standard &amp; benchmarks) <span class="badge b-maybe">probable</span></td></tr>
+<tr><td>"conferences Sandia manufactures"</td><td><em>components</em> Sandia manufactures (neutron generators — Sandia is NNSA's design + production agency for them)</td></tr>
+<tr><td>"Matrix 3 GMG"</td><td>matrix-free GMG (geometric multigrid) <span class="badge b-maybe">probable</span></td></tr>
+<tr><td>"cryospace solvers"</td><td>Krylov-subspace solvers</td></tr>
+<tr><td>"Infiniband or Arduino"</td><td>InfiniBand or RoCE (RDMA fabric) <span class="badge b-maybe">probable</span></td></tr>
+<tr><td>"Stylang"</td><td>TileLang <span class="badge b-maybe">probable</span></td></tr>
+<tr><td>"denyard scaling"</td><td>Dennard scaling (ended ~2006 → multicore era)</td></tr>
+<tr><td>"Amnest"</td><td>MNIST</td></tr>
+<tr><td>"60 Neolabs… raised 70 billion"</td><td>GPU neoclouds (documented: ~$10B equity + $32B+ debt across the six biggest; exact 60/$70B figures unsourced)</td></tr>
+<tr><td>"empire GPUs"</td><td>Ampere GPUs (A100/A10)</td></tr>
+<tr><td>"a billion dollars"</td><td>a billion <em>degrees of freedom</em> (the call's best comedy beat)</td></tr>
+<tr><td>"CFT solver"</td><td>CFD solver</td></tr>
+<tr><td>"Riverdale" / "University of San Francisco"</td><td>UC Riverside (Maziar Raissi)</td></tr>
+<tr><td>"Argon's or Livermore's computers"</td><td>Argonne (Aurora) / LLNL (El Capitan)</td></tr>
+<tr><td>"New Rips" (lunch spot)</td><td>unresolved <span class="badge b-unk">unresolved</span></td></tr>
+</table></div>
+
+<h2 id="followups">Follow-ups</h2>
+<ul>
+<li><strong>Send the thank-you email</strong> (draft below): claim the benchmark links he offered, tell him which lane you're taking a swing at, ask about Genesis.</li>
+<li><strong>Build one demo before the next touchpoint</strong> — recommended: #1 (coarse-level megakernel GMG) or #3 (natural convection); both let you show up with numbers, which is his love language ("proof is in the pudding").</li>
+<li><strong>Ping Eric</strong> — the neural-preconditioner results he sent are your excuse; also the person to decode the ML↔physics "bridge" role Vinci may be hiring for.</li>
+<li><strong>Identify "Eric" and "Adam"</strong> via a LinkedIn people-search on Vinci4D; if the robotics/elastodynamics thread interests you, Adam is the door.</li>
+<li><strong>Ask about Genesis</strong> — awards were announced two days before your call; whether Vinci is in or out changes the compute-testbed story. If they're out, the INCITE/ALCC route to Aurora is a thread you could own — a concrete, differentiated way to be useful.</li>
+<li><strong>Connect the SPC megakernel person with Srini's team</strong> — cheap goodwill in both directions.</li>
+<li><strong>Take the beer conversation</strong> — he flagged the feedback-philosophy topic as one to continue in person; values-level rapport is already there.</li>
+<li><strong>Invite him (and Eric) to Energy Efficient Learning</strong> — Eric already attends; Srini presenting "the physics of semiconductor stiffness" would be a great session and deepens the tie.</li>
+</ul>
+
+<h3>Draft follow-up email</h3>
+<div class="mail">Subject: benchmark links + first problem I'll take a swing at
+
+Hi Srini,
+
+Really enjoyed the conversation Friday — the coarse-level-efficiency problem and
+the "flip the nonlinear/linear ordering" idea both stuck with me.
+
+You mentioned you could send links for the natural-convection benchmarks and the
+ERCOFTAC/NASA databases — I'd love those. Meanwhile I dug up the de Vahl Davis
+cavity, the Christon–Gresho–Sutton 8:1 cavity, and The Well's Rayleigh–Bénard
+dataset (Ra up to 1e10) — are those the right targets, or do you have house
+favorites?
+
+Plan: I'm going to prototype a matrix-free GMG for a stiff variable-coefficient
+Poisson problem and see how far I can push the coarse levels into a single
+persistent kernel, benchmarked against AmgX/hypre on A100s. Will report honest
+numbers either way.
+
+Also — I saw DOE announced the first Genesis Mission awards two days before we
+talked. Did that land anywhere for Vinci? If the compute-testbed angle is still
+open, INCITE/ALCC allocations on Aurora are open to industry, and I'd be happy
+to help push on that.
+
+Yaroslav</div>
+
+<footer>
+Compiled 2026-07-24 from an auto-transcribed Zoom conversation; entity resolutions and links machine-researched and verified the same day. Confidence tags mark the best-effort guesses. This page is unlisted (noindex) — sourced from a private conversation, so share deliberately.
+</footer>
+
+</main>
+</body>
+</html>
